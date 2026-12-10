@@ -1,11 +1,15 @@
-name: Slepeer CI & Windows EXE Build
+name: Slepeer CI & Windows EXE Release
 
 on:
   push:
     branches: [ main, master ]
+    tags: [ 'v*' ]
   pull_request:
     branches: [ main, master ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   web-check:
@@ -19,10 +23,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
 
       - name: Install dependencies
-        run: npm ci
+        run: npm install --no-audit --no-fund
 
       - name: TypeScript typecheck
         run: npm run lint
@@ -34,7 +37,8 @@ jobs:
         run: npm run build
 
   build-windows-exe:
-    name: Compile Slepeer.exe
+    name: Compile Slepeer.exe & Publish Release
+    needs: web-check
     runs-on: windows-latest
     steps:
       - name: Checkout repository
@@ -50,3 +54,20 @@ jobs:
         with:
           name: Slepeer-Windows-EXE
           path: Slepeer.exe
+
+      - name: Publish GitHub Release
+        if: github.event_name != 'pull_request'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'v1.0.0' }}
+          name: Slepeer ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'v1.0.0' }}
+          body: |
+            **Slepeer** yapay zeka (AI) desteğiyle geliştirilmiş otomatik indirme takip ve sistem güç yönetimi uygulamasıdır.
+
+            ### İndirme Seçenekleri
+            - **Slepeer.exe:** Doğrudan çalıştırılabilir Windows masaüstü uygulaması (Steam, Epic Games, Chrome, qBittorrent indirmelerini otomatik algılar).
+            - **Slepeer-Exe-Olustur.bat:** Yerel olarak `Slepeer.exe` dosyasını derleyen tek tıkla kurulum dosyası.
+          files: |
+            Slepeer.exe
+            desktop/Slepeer-Exe-Olustur.bat
+          make_latest: true

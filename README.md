@@ -2,6 +2,12 @@
 
 **Slepeer**, bilgisayarınızda süren indirmeler tamamlandığında sistemi otomatik olarak kapatan, uyku moduna alan veya hazırda bekleten; indirme boyunca **kalan süreyi** modern bir arayüzde gösteren ve isteğe bağlı olarak **kaynak tüketimini, RGB aydınlatmayı ve monitör ekranını kapatan** bir masaüstü ve web kontrol uygulamasıdır.
 
+## Hakkında
+
+Bu proje **yapay zeka (AI) desteğiyle** tasarlanmış ve geliştirilmiştir. Amacı; Steam, Epic Games, Google Chrome ve benzeri uygulamalarda büyük dosyalar indirilirken bilgisayarın başında bekleme ihtiyacını ortadan kaldırmak, enerji tüketimini azaltmak ve indirme bittiğinde kullanıcıyı bilgilendirerek sistemi güvenli şekilde kapatmaktır.
+
+> **Hazır Windows Uygulaması:** GitHub deponuzun sağ tarafındaki **Releases** bölümünden doğrudan derlenmiş `Slepeer.exe` dosyasını indirebilirsiniz.
+
 ## Özellikler
 
 - **Desteklenen Uygulamalar ve Otomatik Algılama**

@@ -1,8 +1,8 @@
 {
   "name": "slepeer",
-  "private": true,
+  "private": false,
   "version": "1.0.0",
-  "description": "İndirmeler tamamlandığında bilgisayarı otomatik kapatan, kalan süreyi takip eden ve güç, RGB ile ekran tasarrufu sağlayan kontrol uygulaması.",
+  "description": "Yapay zeka (AI) desteğiyle geliştirilmiş; indirmeler tamamlandığında bilgisayarı otomatik kapatan, kalan süreyi takip eden ve güç, RGB ile ekran tasarrufu sağlayan kontrol uygulaması.",
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
