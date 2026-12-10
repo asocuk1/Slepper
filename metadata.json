@@ -1,0 +1,6 @@
+{
+  "name": "Nöbetçi",
+  "description": "İndirmeler tamamlandığında bilgisayarı otomatik kapatan, kalan süreyi takip eden ve güç, RGB ile ekran tasarrufu sağlayan masaüstü kontrol uygulaması.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

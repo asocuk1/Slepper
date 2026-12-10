@@ -1,0 +1,52 @@
+name: Slepeer CI & Windows EXE Build
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  web-check:
+    name: Web Lint, Unit Tests & Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript typecheck
+        run: npm run lint
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Build production bundle
+        run: npm run build
+
+  build-windows-exe:
+    name: Compile Slepeer.exe
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile Slepeer.cs to Slepeer.exe
+        shell: cmd
+        run: |
+          "%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /utf8output /target:winexe /out:Slepeer.exe /r:System.Windows.Forms.dll /r:System.Drawing.dll desktop\Slepeer.cs
+
+      - name: Upload Slepeer.exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Slepeer-Windows-EXE
+          path: Slepeer.exe
